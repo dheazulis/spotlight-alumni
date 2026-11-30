@@ -385,11 +385,6 @@ Route::middleware(['auth', 'role:admin'])
             'index'
         ])->name('alumni.index');
 
-        Route::get('/alumni/{id}', [
-            AlumniManagementController::class,
-            'show'
-        ])->name('alumni.show');
-    
         // Membuat akun alumni
         Route::get('/alumni/tambah', [
             AlumniAccountController::class,
@@ -401,6 +396,10 @@ Route::middleware(['auth', 'role:admin'])
             'store'
         ])->name('alumni.store');
 
+                Route::get('/alumni/{id}', [
+            AlumniManagementController::class,
+            'show'
+        ])->name('alumni.show');
 
         // Mengedit akun alumni
         Route::get('/alumni/{id}/edit', [
