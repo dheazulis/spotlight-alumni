@@ -53,7 +53,7 @@ Route::get('/', function () {
         ->get();
 
     $agendas = Agenda::where('status', 'publikasi')
-        ->orderBy('tanggal_mulai')
+        ->orderByDesc('tanggal_mulai')
         ->take(6)
         ->get();
 
@@ -306,6 +306,11 @@ Route::middleware(['auth', 'role:pengelola_data'])
             'index'
         ])->name('alumni.index');
 
+        Route::get('/alumni/{id}', [
+            AlumniManagementController::class,
+            'show'
+        ])->name('alumni.show');
+
         Route::get('/alumni-inspiratif', [
             AlumniInspiratifController::class,
             'index'
@@ -380,7 +385,11 @@ Route::middleware(['auth', 'role:admin'])
             'index'
         ])->name('alumni.index');
 
-
+        Route::get('/alumni/{id}', [
+            AlumniManagementController::class,
+            'show'
+        ])->name('alumni.show');
+    
         // Membuat akun alumni
         Route::get('/alumni/tambah', [
             AlumniAccountController::class,

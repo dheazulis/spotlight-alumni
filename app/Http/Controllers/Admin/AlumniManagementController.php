@@ -33,7 +33,11 @@ class AlumniManagementController extends Controller
             ->when($tahunLulus !== '', fn ($q) => $q->where('tahun_lulus', $tahunLulus))
             ->when($status !== '', fn ($q) => $q->where('status_setelah_lulus', $status));
 
-        $alumni = $query->latest()->paginate(10)->withQueryString();
+        $alumni = $query
+            ->with('careerJourneys')
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         $daftarJurusan = User::where('role', 'alumni')
             ->whereNotNull('program_studi')->where('program_studi', '<>', '')
@@ -51,5 +55,19 @@ class AlumniManagementController extends Controller
             'alumni', 'kataKunci', 'jurusan', 'tahunLulus', 'status',
             'daftarJurusan', 'daftarTahunLulus', 'daftarStatus'
         ));
+    }
+
+    public function show($id)
+    {
+        abort_unless(
+            in_array(auth()->user()->role, ['admin', 'pengelola_data'], true),
+            403
+        );
+
+        $alumni = User::where('role', 'alumni')
+            ->with('careerJourneys')
+            ->findOrFail($id);
+
+        return view('admin.alumni.show', compact('alumni'));
     }
 }

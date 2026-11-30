@@ -237,7 +237,7 @@
     {{-- Header Dashboard --}}
     <header class="ad-welcome">
         <p class="ad-eyebrow">Panel Administrator</p>
-        <h1>Selamat datang, {{ auth()->user()->name }}!</h1>
+        <h1>Selamat datang, {{ auth()->user()->name }}</h1>
         <p>
             Pantau perkembangan data dan status alumni Fakultas Sains dan Teknologi
             melalui ringkasan berikut.
@@ -394,7 +394,7 @@
             <strong>Catatan:</strong>
             Pertumbuhan dihitung dari jumlah alumni berdasarkan tahun lulus tahun ini
             dibanding tahun lalu. Alumni aktif berarti telah mengisi program studi,
-            tahun lulus, status setelah lulus, dan nomor HP. Status “Belum Bekerja”
+            tahun lulus dan status setelah lulus. Status “Belum Bekerja”
             ditampilkan sebagai mencari kerja.
         </div>
     </section>

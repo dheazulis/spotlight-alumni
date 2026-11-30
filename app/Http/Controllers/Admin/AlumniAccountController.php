@@ -23,7 +23,7 @@ class AlumniAccountController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'nim' => ['required', 'string', 'max:50', 'unique:users,nim'],
+            'nim' => ['required', 'string', 'max:30', 'unique:users,nim'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
         ]);
 

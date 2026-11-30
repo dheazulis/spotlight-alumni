@@ -12,12 +12,6 @@
             <p>Periksa dan perbarui informasi profil alumni kamu.</p>
         </div>
 
-        @if (session('status'))
-            <div class="notice">
-                {{ session('status') }}
-            </div>
-        @endif
-
         @if ($errors->any())
             <div class="error-box">
                 <ul>
@@ -53,7 +47,7 @@
                     accept=".jpg,.jpeg,.png,.webp"
                 >
 
-                <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</small>
+                <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB.</small>
             </div>
 
             <div class="field">
@@ -88,12 +82,25 @@
 
             <div class="field">
                 <label for="program_studi">Program Studi</label>
-                <input
-                    type="text"
-                    id="program_studi"
-                    name="program_studi"
-                    value="{{ old('program_studi', $user->program_studi) }}"
-                >
+
+                <select id="program_studi" name="program_studi">
+                    <option value="">-- Pilih Program Studi --</option>
+
+                    <option value="Matematika"
+                        @selected(old('program_studi', $user->program_studi) === 'Matematika')>
+                        Matematika
+                    </option>
+
+                    <option value="Sistem Informasi"
+                        @selected(old('program_studi', $user->program_studi) === 'Sistem Informasi')>
+                        Sistem Informasi
+                    </option>
+
+                    <option value="Ilmu Aktuaria"
+                        @selected(old('program_studi', $user->program_studi) === 'Ilmu Aktuaria')>
+                        Ilmu Aktuaria
+                    </option>
+                </select>
             </div>
 
             <div class="field">
@@ -114,12 +121,11 @@
                     type="number"
                     id="tahun_lulus"
                     name="tahun_lulus"
-                    min="1990"
-                    max="{{ date('Y') + 10 }}"
-                    value="{{ old('tahun_lulus', $user->tahun_lulus) }}"
+                    value="{{ old('tahun_masuk', $user->tahun_masuk) !== null && old('tahun_masuk', $user->tahun_masuk) !== '' ? (int) old('tahun_masuk', $user->tahun_masuk) + 3 : '' }}"
+                    readonly
                 >
+                <small>Tahun lulus otomatis ditetapkan 3 tahun setelah tahun masuk.</small>
             </div>
-
 
             <div class="field">
                 <label for="status_setelah_lulus">Status Setelah Lulus</label>
@@ -191,10 +197,29 @@
                 <a href="{{ route('alumni.password.edit') }}" class="btn-password">
                     Ganti Password
                 </a>
+
+                <a href="{{ route('dashboard') }}" class="btn-cancel">
+                    Kembali
+                </a>
             </div>
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tahunMasuk = document.getElementById('tahun_masuk');
+    const tahunLulus = document.getElementById('tahun_lulus');
+
+    function hitungTahunLulus() {
+        const masuk = parseInt(tahunMasuk.value);
+
+        tahunLulus.value = !isNaN(masuk) ? masuk + 3 : '';
+    }
+
+    tahunMasuk.addEventListener('input', hitungTahunLulus);
+});
+</script>
 @endsection
 
 @push('styles')
@@ -351,6 +376,27 @@
         transition: 0.2s;
     }
 
+        .btn-password {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        background: #e4f0e8;
+        color: #1d6045;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-password:hover {
+        background: #d4e8da;
+    }
+
     .btn-save {
         background: #1d6045;
         color: #fff;
@@ -360,12 +406,26 @@
         background: #164b35;
     }
 
-    .btn-password {
+    .btn-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
         background: #e4f0e8;
         color: #1d6045;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-left: auto;
+
     }
 
-    .btn-password:hover {
+    .btn-cancel:hover {
         background: #d4e8da;
     }
 

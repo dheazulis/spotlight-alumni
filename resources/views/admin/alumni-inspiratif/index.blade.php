@@ -375,12 +375,6 @@
         </p>
     </header>
 
-    @if (session('status'))
-        <div class="ai-alert" role="status">
-            {{ session('status') }}
-        </div>
-    @endif
-
     @if ($errors->any())
         <section class="ai-error-box" role="alert">
             <strong>Pengajuan belum berhasil diproses.</strong>

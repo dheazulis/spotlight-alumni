@@ -8,7 +8,6 @@
     <title>Info Loker | Spotlight Alumni FST</title>
 
     <link rel="stylesheet" href="{{ asset('css/spotlight-public-home.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/spotlight-directory.css') }}">
 
     <style>
         .sp-loker-main {

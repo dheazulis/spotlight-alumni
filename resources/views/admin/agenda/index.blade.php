@@ -249,12 +249,6 @@
         </a>
     </header>
 
-    @if (session('success'))
-        <div class="sd-alert agenda-alert">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <section class="agenda-panel">
 
         <div class="agenda-panel-head">

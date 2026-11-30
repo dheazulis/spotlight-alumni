@@ -362,6 +362,7 @@
                     <input type="hidden" name="chart_tahun">
                     <input type="hidden" name="chart_status">
                     <input type="hidden" name="chart_horizontal">
+                    <input type="hidden" name="chart_horizontal_prodi">
                     <button class="rekap-btn rekap-pdf" type="submit">Unduh PDF</button>
                 </form>
 

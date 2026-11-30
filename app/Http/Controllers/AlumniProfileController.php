@@ -41,12 +41,11 @@ class AlumniProfileController extends Controller
         }
 
         $validated = $request->validate([
-            'tentang_saya' => ['nullable', 'string', 'max:3000'],
-            'pesan_motivasi' => ['nullable', 'string', 'max:1000'],
-            'program_studi' => ['nullable', 'string', 'max:255'],
-            'tahun_masuk' => ['nullable', 'integer', 'min:1990', 'max:' . date('Y')],
+            'tentang_saya' => ['required', 'string', 'max:3000'],
+            'pesan_motivasi' => ['required', 'string', 'max:1000'],
+            'program_studi' => ['required','in:Matematika,Sistem Informasi,Ilmu Aktuaria',],            'tahun_masuk' => ['required', 'integer', 'min:1990', 'max:' . date('Y')],
             'tahun_lulus' => [
-                'nullable',
+                'required',
                 'integer',
                 'min:1990',
                 'max:' . (date('Y') + 10),
@@ -56,18 +55,19 @@ class AlumniProfileController extends Controller
                     if (
                         $value !== null &&
                         $tahunMasuk !== null &&
-                        $value < $tahunMasuk
+                        $tahunMasuk !== '' &&
+                        (int) $value !== ((int) $tahunMasuk + 3)
                     ) {
-                        $fail('Tahun lulus tidak boleh lebih awal dari tahun masuk.');
+                        $fail('Tahun lulus harus tepat 3 tahun setelah tahun masuk.');
                     }
                 },
             ],
             'status_setelah_lulus' => [
-                'nullable',
+                'required',
                 'in:Bekerja,Wirausaha,Melanjutkan Studi,Belum Bekerja',
             ],
             'foto_profil' => [
-                'nullable',
+                'required',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
@@ -79,15 +79,22 @@ class AlumniProfileController extends Controller
         );
 
         if ($request->hasFile('foto_profil')) {
-            if ($user->foto_profil) {
-                Storage::disk('public')->delete($user->foto_profil);
-            }
-
-            $path = $request->file('foto_profil')
+            // Simpan foto baru terlebih dahulu
+            $pathBaru = $request->file('foto_profil')
                 ->store('foto-profil', 'public');
 
-            $user->foto_profil = $path;
-            $user->save();
+            if ($pathBaru) {
+                // Simpan lokasi foto baru ke database
+                $fotoLama = $user->foto_profil;
+
+                $user->foto_profil = $pathBaru;
+                $user->save();
+
+                // Hapus foto lama setelah foto baru berhasil disimpan
+                if ($fotoLama) {
+                    Storage::disk('public')->delete($fotoLama);
+                }
+            }
         }
 
         return redirect()
