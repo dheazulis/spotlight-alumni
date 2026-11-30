@@ -56,9 +56,9 @@ class AlumniProfileController extends Controller
                         $value !== null &&
                         $tahunMasuk !== null &&
                         $tahunMasuk !== '' &&
-                        (int) $value !== ((int) $tahunMasuk + 3)
+                        (int) $value < ((int) $tahunMasuk + 3)
                     ) {
-                        $fail('Tahun lulus harus tepat 3 tahun setelah tahun masuk.');
+                        $fail('Tahun lulus minimal 3 tahun setelah tahun masuk.');
                     }
                 },
             ],
@@ -67,10 +67,10 @@ class AlumniProfileController extends Controller
                 'in:Bekerja,Wirausaha,Melanjutkan Studi,Belum Bekerja',
             ],
             'foto_profil' => [
-                'required',
+                'nullable',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
-                'max:2048',
+                'max:5048',
             ],
         ]);
 

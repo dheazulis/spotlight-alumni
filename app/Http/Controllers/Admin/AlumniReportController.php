@@ -93,7 +93,7 @@ class AlumniReportController extends Controller
 
         $request->validate([
             'kategori' => 'required|in:keseluruhan,prodi,tahun,status',
-            'nilai' => 'required_unless:kategori,keseluruhan,status','nullable','string','max:255',
+            'nilai' => ['required_unless:kategori,keseluruhan,status','nullable','string','max:255',],
             'chart_prodi' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
             'chart_tahun' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
             'chart_status' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
@@ -201,7 +201,7 @@ class AlumniReportController extends Controller
 
         $request->validate([
             'kategori' => 'required|in:keseluruhan,prodi,tahun,status',
-            'nilai' => 'required_unless:kategori,keseluruhan,status','nullable','string','max:255',
+            'nilai' => ['required_unless:kategori,keseluruhan,status','nullable','string','max:255',],
         ]);
 
                 $kategori = $request->kategori;
