@@ -296,6 +296,7 @@
                         rows="5"
                         class="form-control @error('deskripsi') is-invalid @enderror"
                         placeholder="Tuliskan informasi newsletter..."
+                        required
                     >{{ old('deskripsi') }}</textarea>
 
                     @error('deskripsi')
@@ -316,6 +317,9 @@
                         value="{{ old('lokasi') }}"
                         placeholder="Masukkan lokasi jika ada"
                     >
+                    <div class="form-text">
+                        Lokasi harus mengandung huruf. Angka boleh digunakan bersama huruf.
+                    </div>
 
                     @error('lokasi')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -335,6 +339,7 @@
                             id="tanggal_mulai"
                             class="form-control @error('tanggal_mulai') is-invalid @enderror"
                             value="{{ old('tanggal_mulai') }}"
+                            required
                         >
 
                         @error('tanggal_mulai')

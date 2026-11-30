@@ -8,12 +8,6 @@
 
 <div class="dashboard-home">
 
-    @if (session('status'))
-        <div class="dh-alert">
-            {{ session('status') }}
-        </div>
-    @endif
-
     {{-- ==================================================
          DASHBOARD PENGELOLA DATA
     ================================================== --}}
@@ -25,7 +19,7 @@
                 <span class="dh-eyebrow">PANEL PENGELOLA DATA</span>
 
                 <h1>
-                    Selamat Datang, {{ auth()->user()->name }}!
+                    Selamat Datang, {{ auth()->user()->name }}
                 </h1>
 
                 <p>
@@ -243,7 +237,7 @@
                 <span class="dh-eyebrow">DASHBOARD ALUMNI</span>
 
                 <h1>
-                    Selamat Datang, {{ $alumni->name }}!
+                    Selamat Datang, {{ $alumni->name }}
                 </h1>
 
                 <p>

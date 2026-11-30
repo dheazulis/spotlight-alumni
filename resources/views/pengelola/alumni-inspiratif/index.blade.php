@@ -163,12 +163,6 @@
         <p>Ajukan alumni inspiratif untuk periode penayangan setiap tiga bulan.</p>
     </div>
 
-    @if (session('status'))
-        <div class="pai-success">
-            {{ session('status') }}
-        </div>
-    @endif
-
     @if ($errors->any())
         <div class="pai-card">
             <strong>Pengajuan belum berhasil.</strong>
@@ -286,15 +280,15 @@
 
         <div class="pai-table-wrap">
             <table class="pai-table">
-                <thead>
-                    <tr>
-                        <th>Nama Alumni</th>
-                        <th>Periode</th>
-                        <th>Status</th>
-                        <th>Catatan Admin</th>
-                    </tr>
-                </thead>
-
+                    <thead>
+                        <tr>
+                            <th>Nama Alumni</th>
+                            <th>Perjalanan Karir</th>
+                            <th>Periode</th>
+                            <th>Status</th>
+                            <th>Catatan Admin</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     @forelse ($pengajuan as $item)
                         @php
@@ -323,6 +317,59 @@
                             </td>
 
                             <td>
+                                @if ($item->alumni && $item->alumni->careerJourneys->isNotEmpty())
+
+                                    @foreach ($item->alumni->careerJourneys as $career)
+                                        <div style="
+                                            padding: 12px;
+                                            margin-bottom: 10px;
+                                            background: #f5f7f3;
+                                            border-radius: 8px;
+                                        ">
+                                            <strong>{{ $career->jabatan }}</strong>
+
+                                            <div class="pai-hint">
+                                                {{ $career->nama_perusahaan }}
+                                            </div>
+
+                                            <div class="pai-hint">
+                                                Bidang: {{ $career->bidang_karier ?: '-' }}
+                                            </div>
+
+                                            <div class="pai-hint">
+                                                Mulai:
+                                                {{ $career->tanggal_mulai
+                                                    ? $career->tanggal_mulai->format('d M Y')
+                                                    : '-' }}
+                                            </div>
+
+                                            <div class="pai-hint">
+                                                Selesai:
+                                                @if ($career->masih_bekerja)
+                                                    Masih bekerja
+                                                @else
+                                                    {{ $career->tanggal_selesai
+                                                        ? $career->tanggal_selesai->format('d M Y')
+                                                        : '-' }}
+                                                @endif
+                                            </div>
+
+                                            @if ($career->deskripsi)
+                                                <p class="pai-hint">
+                                                    {{ $career->deskripsi }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    @endforeach
+
+                                @else
+                                    <span class="pai-hint">
+                                        Belum ada perjalanan karir.
+                                    </span>
+                                @endif
+                            </td>
+
+                            <td>
                                 Triwulan {{ intdiv($bulanMulai - 1, 3) + 1 }}<br>
                                 <span class="pai-hint">
                                     {{ $namaBulan[$bulanMulai] }}
@@ -343,7 +390,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4">Belum ada pengajuan.</td>
+                            <td colspan="5">Belum ada pengajuan.</td>
                         </tr>
                     @endforelse
                 </tbody>

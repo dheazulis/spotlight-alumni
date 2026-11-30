@@ -18,10 +18,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <div class="alert-success">{{ session('success') }}</div>
-    @endif
-
     @if (session('error'))
         <div class="alert-error">{{ session('error') }}</div>
     @endif
@@ -61,10 +57,10 @@
                     </span>
                 @endif
 
-                <span class="info-item">
-                    <strong>Mulai:</strong>
-                    {{ \Carbon\Carbon::parse($career->tanggal_mulai)->format('d M Y') }}
-                </span>
+                    <span class="info-item">
+                        <strong>Mulai:</strong>
+                        {{ $career->tanggal_mulai?->format('d M Y') ?? '-'}}
+                    </span>
 
                 <span class="info-item">
                     <strong>Selesai:</strong>

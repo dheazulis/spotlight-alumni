@@ -30,24 +30,41 @@ class AlumniReportController extends Controller
         $jumlahAlumni = (clone $query)->count();
 
         $berdasarkanProdi = (clone $query)
-            ->whereNotNull('program_studi')
-            ->where('program_studi', '!=', '')
-            ->select('program_studi', DB::raw('COUNT(*) as total'))
+            ->selectRaw("
+                COALESCE(
+                    NULLIF(program_studi, ''),
+                    'Belum mengisi'
+                ) AS program_studi
+            ")
+            ->selectRaw('COUNT(*) AS total')
             ->groupBy('program_studi')
             ->orderBy('program_studi')
             ->get();
 
         $berdasarkanTahunLulus = (clone $query)
-            ->whereNotNull('tahun_lulus')
-            ->select('tahun_lulus', DB::raw('COUNT(*) as total'))
+            ->selectRaw("
+                COALESCE(
+                    CAST(tahun_lulus AS CHAR),
+                    'Belum mengisi'
+                ) AS tahun_lulus
+            ")
+            ->selectRaw('COUNT(*) AS total')
             ->groupBy('tahun_lulus')
             ->orderBy('tahun_lulus')
             ->get();
 
-        $berdasarkanStatus = (clone $query)
-            ->whereNotNull('status_setelah_lulus')
-            ->where('status_setelah_lulus', '!=', '')
-            ->select('status_setelah_lulus', DB::raw('COUNT(*) as total'))
+        $statusAlumni = (clone $query)
+            ->selectRaw("
+                COALESCE(
+                    NULLIF(status_setelah_lulus, ''),
+                    'Belum mengisi'
+                ) AS status_setelah_lulus
+            ");
+
+        $berdasarkanStatus = DB::query()
+            ->fromSub($statusAlumni, 'alumni_status')
+            ->select('status_setelah_lulus')
+            ->selectRaw('COUNT(*) AS total')
             ->groupBy('status_setelah_lulus')
             ->orderBy('status_setelah_lulus')
             ->get();
@@ -76,14 +93,43 @@ class AlumniReportController extends Controller
 
         $request->validate([
             'kategori' => 'required|in:keseluruhan,prodi,tahun,status',
-            'nilai' => 'required_unless:kategori,keseluruhan,status',
-            'chart_prodi' => 'nullable|string',
-            'chart_tahun' => 'nullable|string',
-            'chart_status' => 'nullable|string',
-            'chart_horizontal' => 'nullable|string',
-            'chart_horizontal_tahun' => 'nullable|string',
-            'chart_horizontal_status' => 'nullable|string',
+            'nilai' => 'required_unless:kategori,keseluruhan,status','nullable','string','max:255',
+            'chart_prodi' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
+            'chart_tahun' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
+            'chart_status' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
+            'chart_horizontal_prodi' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
+            'chart_horizontal_tahun' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
+            'chart_horizontal_status' => 'nullable|string|max:5097152|regex:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/',
         ]);
+
+        $kategori = $request->kategori;
+        $nilai = $request->nilai;
+
+        if ($kategori === 'prodi') {
+            $tersedia = User::where('role', 'alumni')
+                ->where('program_studi', $nilai)
+                ->exists();
+
+            if (!$tersedia) {
+                return back()->with(
+                    'error',
+                    'Program studi yang dipilih tidak tersedia.'
+                );
+            }
+        }
+
+        if ($kategori === 'tahun') {
+            $tersedia = User::where('role', 'alumni')
+                ->where('tahun_lulus', $nilai)
+                ->exists();
+
+            if (!$tersedia) {
+                return back()->with(
+                    'error',
+                    'Tahun lulus yang dipilih tidak tersedia.'
+                );
+            }
+        }
 
         $kategori = $request->kategori;
         $nilaiPilihan = '';
@@ -155,8 +201,37 @@ class AlumniReportController extends Controller
 
         $request->validate([
             'kategori' => 'required|in:keseluruhan,prodi,tahun,status',
-            'nilai' => 'required_unless:kategori,keseluruhan,status',
+            'nilai' => 'required_unless:kategori,keseluruhan,status','nullable','string','max:255',
         ]);
+
+                $kategori = $request->kategori;
+        $nilai = $request->nilai;
+
+        if ($kategori === 'prodi') {
+            $tersedia = User::where('role', 'alumni')
+                ->where('program_studi', $nilai)
+                ->exists();
+
+            if (!$tersedia) {
+                return back()->with(
+                    'error',
+                    'Program studi yang dipilih tidak tersedia.'
+                );
+            }
+        }
+
+        if ($kategori === 'tahun') {
+            $tersedia = User::where('role', 'alumni')
+                ->where('tahun_lulus', $nilai)
+                ->exists();
+
+            if (!$tersedia) {
+                return back()->with(
+                    'error',
+                    'Tahun lulus yang dipilih tidak tersedia.'
+                );
+            }
+        }
 
         $kategori = $request->kategori;
         $nilai = $request->nilai;

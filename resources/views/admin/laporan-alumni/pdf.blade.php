@@ -139,6 +139,19 @@
             background: #f5f8fc;
         }
 
+        table.data thead {
+            display: table-header-group;
+        }
+
+        table.data tr {
+            page-break-inside: avoid;
+        }
+
+        table.data th,
+        table.data td {
+            page-break-inside: avoid;
+        }
+
         .kosong {
             text-align: center;
             color: #64748b;

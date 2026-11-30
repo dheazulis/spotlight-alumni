@@ -169,6 +169,21 @@ class DatabaseRestoreController extends Controller
             }
 
             /*
+            * 3a. Melindungi tabel sessions dari proses restore.
+            */
+            $sessionTableFound = preg_match(
+                '/\b(?:DROP\s+TABLE(?:\s+IF\s+EXISTS)?|CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?|INSERT\s+INTO|REPLACE\s+INTO)\s+(?:`?[^`\s.]+`?\.)?`?sessions`?\b/i',
+                $sqlContent
+            );
+
+            if ($sessionTableFound) {
+                return back()->with(
+                    'error',
+                    'Restore dibatalkan karena file backup masih berisi perintah untuk mengubah tabel sessions. Silakan gunakan backup terbaru.'
+                );
+            }
+
+            /*
              * 4. Mengambil konfigurasi database.
              */
             $databaseConfig = config('database.connections.mysql');

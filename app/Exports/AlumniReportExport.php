@@ -9,8 +9,11 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithTitle;
-
-class AlumniReportExport implements FromCollection, WithHeadings, WithMapping, WithTitle
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
+class AlumniReportExport extends DefaultValueBinder implements FromCollection, WithHeadings, WithMapping, WithTitle, WithCustomValueBinder
 {
     protected $kategori;
     protected $nilai;
@@ -30,8 +33,11 @@ class AlumniReportExport implements FromCollection, WithHeadings, WithMapping, W
         if ($this->kategori === 'status') {
             return $query
                 ->selectRaw("
-                    COALESCE(status_setelah_lulus, 'Belum diisi') as status_pekerjaan,
-                    COUNT(*) as total
+                    COALESCE(
+                        NULLIF(status_setelah_lulus, ''),
+                        'Belum mengisi'
+                    ) AS status_pekerjaan,
+                    COUNT(*) AS total
                 ")
                 ->groupBy('status_pekerjaan')
                 ->orderBy('status_pekerjaan')
@@ -49,6 +55,20 @@ class AlumniReportExport implements FromCollection, WithHeadings, WithMapping, W
         }
 
         return $query->orderBy('name')->get();
+    }
+
+    public function bindValue(Cell $cell, $value): bool
+    {
+        if (
+            is_string($value) &&
+            preg_match('/^[\t\r\n ]*[=+\-@]/', $value)
+        ) {
+            $cell->setValueExplicit($value, DataType::TYPE_STRING);
+
+            return true;
+        }
+
+        return parent::bindValue($cell, $value);
     }
 
     public function headings(): array

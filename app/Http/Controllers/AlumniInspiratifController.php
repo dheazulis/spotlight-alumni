@@ -25,7 +25,10 @@ class AlumniInspiratifController extends Controller
             ->orderBy('name')
             ->get();
 
-        $pengajuan = AlumniInspiratif::with('alumni', 'peninjau')
+        $pengajuan = AlumniInspiratif::with([
+            'alumni.careerJourneys',
+            'peninjau'
+        ])
             ->where('pengaju_id', auth()->id())
             ->orderByDesc('created_at')
             ->get();

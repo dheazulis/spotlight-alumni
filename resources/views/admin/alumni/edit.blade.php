@@ -3,10 +3,6 @@
 @section('title', 'Edit Akun Alumni')
 @section('breadcrumb', 'Edit Akun Alumni')
 
-@push('styles')
-<link rel="stylesheet" href="{{ asset('css/spotlight-form-alumni.css') }}">
-@endpush
-
 @section('content')
 <div class="fa-page">
 

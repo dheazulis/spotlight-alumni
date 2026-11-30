@@ -31,12 +31,6 @@
             </div>
         @endif
 
-        @if (session('status'))
-            <div class="success">
-                {{ session('status') }}
-            </div>
-        @endif
-
         <form action="{{ route('alumni.password.update') }}" method="POST">
             @csrf
             @method('PUT')

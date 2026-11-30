@@ -3,10 +3,6 @@
 @section('title', 'Data Alumni')
 @section('breadcrumb', 'Data Alumni')
 
-@push('styles')
-<link rel="stylesheet" href="{{ asset('css/spotlight-data-alumni.css') }}">
-@endpush
-
 @section('content')
 @php
     $isAdmin = auth()->user()->role === 'admin';
@@ -27,14 +23,6 @@
             </a>
         @endif
     </div>
-
-    @if (session('status'))
-        <div class="da-alert da-alert-success">{{ session('status') }}</div>
-    @endif
-
-    @if (session('success'))
-        <div class="da-alert da-alert-success">{{ session('success') }}</div>
-    @endif
 
     <form class="da-filter-panel" action="{{ $routeIndex }}" method="GET">
         <label class="da-filter-field">
@@ -142,31 +130,46 @@
                                 <span class="da-status {{ $statusClass }}">{{ $statusLabel }}</span>
                             </td>
 
-                            <td>
-                                @if ($isAdmin)
-                                    <div class="da-row-actions">
-                                        <a href="{{ route('admin.alumni.edit', $item->id) }}"
-                                            class="da-icon-action"
-                                            title="Edit alumni"
-                                            aria-label="Edit alumni">✎</a>
+                <td>
+                    <div class="da-row-actions">
 
-                                        <form action="{{ route('admin.alumni.destroy', $item->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus akun alumni ini?')">
-                                            @csrf
-                                            @method('DELETE')
+                        @if ($isAdmin)
+                            <a href="{{ route('admin.alumni.show', $item->id) }}"
+                                class="da-icon-action"
+                                title="Lihat detail alumni"
+                                aria-label="Lihat detail alumni">
+                                <span aria-hidden="true">◉</span>
+                            </a>
 
-                                            <button type="submit"
-                                                class="da-icon-action danger"
-                                                title="Hapus alumni"
-                                                aria-label="Hapus alumni">⌫</button>
-                                        </form>
-                                    </div>
-                                @else
-                                    <span class="da-no-action">—</span>
-                                @endif
-                            </td>
-                        </tr>
+                            <a href="{{ route('admin.alumni.edit', $item->id) }}"
+                                class="da-icon-action"
+                                title="Edit alumni"
+                                aria-label="Edit alumni">✎</a>
+
+                            <form action="{{ route('admin.alumni.destroy', $item->id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus akun alumni ini?')">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                    class="da-icon-action danger"
+                                    title="Hapus alumni"
+                                    aria-label="Hapus alumni">⌫</button>
+                            </form>
+
+                        @else
+                            <a href="{{ route('pengelola.alumni.show', $item->id) }}"
+                                class="da-icon-action"
+                                title="Lihat detail alumni"
+                                aria-label="Lihat detail alumni">
+                                <span aria-hidden="true">◉</span>
+                            </a>
+                        @endif
+
+                    </div>
+                </td>
+            </tr>
                     @empty
                         <tr>
                             <td colspan="7" class="da-empty">

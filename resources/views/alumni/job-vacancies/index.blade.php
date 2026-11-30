@@ -18,12 +18,6 @@
         </a>
     </div>
 
-    @if (session('status'))
-        <div class="notice">
-            {{ session('status') }}
-        </div>
-    @endif
-
     @if (session('error'))
         <div class="error-notice">
             {{ session('error') }}

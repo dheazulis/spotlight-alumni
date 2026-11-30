@@ -59,6 +59,11 @@ class DatabaseBackupController extends Controller
             foreach ($tables as $table) {
                 $tableName = array_values((array) $table)[0];
 
+                // Jangan masukkan tabel sessions ke dalam backup.
+                if (strtolower($tableName) === 'sessions') {
+                    continue;
+                }
+
                 $create = DB::select("SHOW CREATE TABLE `{$tableName}`");
                 $createTable = array_values((array) $create[0])[1];
 
@@ -88,25 +93,74 @@ class DatabaseBackupController extends Controller
 
             $sql .= "SET FOREIGN_KEY_CHECKS=1;\n";
 
-            file_put_contents($tempSql, $sql);
-
+            if (file_put_contents($tempSql, $sql) === false) {
+                throw new \RuntimeException('File SQL gagal dibuat.');
+            }
+            
             $zip = new ZipArchive();
 
             if ($zip->open($tempZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
                 throw new \RuntimeException('File ZIP tidak dapat dibuat.');
             }
 
-            $zip->addFile(
+            $berhasilTambahFile = $zip->addFile(
                 $tempSql,
                 'db-dumps/mysql-' . DB::connection()->getDatabaseName() . '.sql'
             );
 
-            $zip->close();
+            if (!$berhasilTambahFile) {
+                $zip->close();
+                throw new \RuntimeException('File SQL gagal ditambahkan ke ZIP.');
+            }
 
-            $disk->put(
-                $backupFolder . '/' . $filename,
-                file_get_contents($tempZip)
-            );
+            if (!$zip->close()) {
+                throw new \RuntimeException('File ZIP gagal diselesaikan.');
+            }
+
+            $isiZip = file_get_contents($tempZip);
+
+            if ($isiZip === false) {
+                throw new \RuntimeException('File ZIP gagal dibaca.');
+            }
+
+            if (!$disk->put($backupFolder . '/' . $filename, $isiZip)) {
+                throw new \RuntimeException('File backup gagal disimpan.');
+            }
+
+            // Verifikasi ZIP yang sudah tersimpan.
+            $backupPath = $backupFolder . '/' . $filename;
+            $savedZip = new ZipArchive();
+
+            if ($savedZip->open(
+                $disk->path($backupPath),
+                ZipArchive::CHECKCONS
+            ) !== true) {
+                $disk->delete($backupPath);
+
+                throw new \RuntimeException(
+                    'ZIP hasil backup tidak valid.'
+                );
+            }
+
+            $namaFileSql = 'db-dumps/mysql-'
+                . DB::connection()->getDatabaseName()
+                . '.sql';
+
+            $isiSql = $savedZip->getFromName($namaFileSql);
+
+            $savedZip->close();
+
+            if (
+                $isiSql === false ||
+                trim($isiSql) === '' ||
+                !str_contains($isiSql, 'CREATE TABLE')
+            ) {
+                $disk->delete($backupPath);
+
+                throw new \RuntimeException(
+                    'File SQL dalam ZIP tidak valid atau kosong.'
+                );
+            }
 
             return back()->with(
                 'status',

@@ -34,16 +34,29 @@ class JobVacancyApprovalController extends Controller
         );
     }
 
+
     public function approve(Request $request, JobVacancy $jobVacancy)
     {
         $this->checkAdmin($request);
 
+        // Periksa apakah pengajuan masih menunggu persetujuan.
         if ($jobVacancy->status !== 'menunggu') {
             return redirect()
                 ->route('admin.job-vacancies.index')
                 ->with('error', 'Pengajuan ini sudah diproses sebelumnya.');
         }
 
+        // Periksa batas tanggal lamaran.
+        if (
+            $jobVacancy->tanggal_tutup &&
+            $jobVacancy->tanggal_tutup->lt(today())
+        ) {
+            return redirect()
+                ->route('admin.job-vacancies.index')
+                ->with('error', 'Lowongan tidak dapat disetujui karena batas lamaran sudah berakhir.');
+        }
+
+        // Jika masih berlaku, setujui lowongan.
         $jobVacancy->update([
             'status' => 'disetujui',
             'diproses_oleh' => $request->user()->id,

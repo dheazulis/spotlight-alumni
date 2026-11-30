@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\RateLimiter;
 
 class EmailOtpController extends Controller
 {
+
     public function send(Request $request)
     {
         $user = $request->user();
@@ -19,7 +20,6 @@ class EmailOtpController extends Controller
             abort(403);
         }
 
-        // Sudah diverifikasi dalam sesi login saat ini.
         if ($request->session()->get('otp_verified_this_session', false)) {
             return redirect('/dashboard');
         }
@@ -36,35 +36,44 @@ class EmailOtpController extends Controller
 
         $otp = (string) random_int(100000, 999999);
 
-        // Hapus OTP sebelumnya agar hanya kode terbaru yang berlaku.
-        DB::table('email_otps')
-            ->where('user_id', $user->id)
-            ->delete();
-
-        DB::table('email_otps')->insert([
-            'user_id' => $user->id,
-            'otp_hash' => Hash::make($otp),
-            'expires_at' => now()->addMinutes(5),
-            'attempts' => 0,
-            'verified_at' => null,
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
-
         try {
-            Mail::raw(
-                "Kode OTP Spotlight Alumni FST kamu adalah: {$otp}\n\n"
-                . "Kode berlaku selama 5 menit. Jangan bagikan kode ini kepada siapa pun.",
-                function ($message) use ($user) {
-                    $message->to($user->email)
-                        ->subject('Kode Verifikasi Spotlight Alumni FST');
-                }
-            );
-        } catch (\Throwable $e) {
-            DB::table('email_otps')
-                ->where('user_id', $user->id)
-                ->delete();
+            DB::transaction(function () use ($user, $otp) {
 
+                // Kunci baris pengguna agar pengiriman OTP
+                // untuk akun yang sama tidak berjalan bersamaan.
+                DB::table('users')
+                    ->where('id', $user->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                // Hapus seluruh OTP sebelumnya.
+                DB::table('email_otps')
+                    ->where('user_id', $user->id)
+                    ->delete();
+
+                // Simpan OTP terbaru.
+                DB::table('email_otps')->insert([
+                    'user_id' => $user->id,
+                    'otp_hash' => Hash::make($otp),
+                    'expires_at' => now()->addMinutes(5),
+                    'attempts' => 0,
+                    'verified_at' => null,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                // Kirim email sebelum transaksi selesai.
+                Mail::raw(
+                    "Kode OTP Spotlight Alumni FST kamu adalah: {$otp}\n\n"
+                    . "Kode berlaku selama 5 menit. Jangan bagikan kode ini kepada siapa pun.",
+                    function ($message) use ($user) {
+                        $message->to($user->email)
+                            ->subject('Kode Verifikasi Spotlight Alumni FST');
+                    }
+                );
+            });
+
+        } catch (\Throwable $e) {
             report($e);
 
             return back()->withErrors([
@@ -91,6 +100,7 @@ class EmailOtpController extends Controller
         return view('auth.verify-otp');
     }
 
+
     public function verify(Request $request)
     {
         $request->validate([
@@ -103,78 +113,81 @@ class EmailOtpController extends Controller
             abort(403);
         }
 
-        // Gunakan status sesi, bukan otp_verified_at dari database.
         if ($request->session()->get('otp_verified_this_session', false)) {
             return redirect('/dashboard');
         }
 
-        $record = DB::table('email_otps')
-            ->where('user_id', $user->id)
-            ->whereNull('verified_at')
-            ->first();
+        $result = DB::transaction(function () use ($user, $request) {
 
-        if (
-            !$record ||
-            now()->greaterThanOrEqualTo($record->expires_at)
-        ) {
-            DB::table('email_otps')
-                ->where('user_id', $user->id)
-                ->delete();
-
-            return back()->withErrors([
-                'otp' => 'OTP tidak tersedia atau sudah kedaluwarsa. Minta OTP baru.',
-            ]);
-        }
-
-        // Jika batas percobaan sudah tercapai, logout pengguna.
-        if ($record->attempts >= 5) {
-            return $this->logoutAfterOtpAttemptsExceeded(
-                $request,
-                $record->id
-            );
-        }
-
-        // Periksa apakah OTP yang dimasukkan benar.
-        if (!Hash::check($request->otp, $record->otp_hash)) {
-            $attempts = $record->attempts + 1;
-
-            // Jika salah sebanyak 5 kali, langsung logout.
-            if ($attempts >= 5) {
-                return $this->logoutAfterOtpAttemptsExceeded(
-                    $request,
-                    $record->id
-                );
-            }
-
-            // Simpan jumlah percobaan yang salah.
-            DB::table('email_otps')
-                ->where('id', $record->id)
-                ->update([
-                    'attempts' => $attempts,
-                    'updated_at' => now(),
-                ]);
-
-            return back()->withErrors([
-                'otp' => 'Kode OTP salah. Sisa percobaan: '
-                    . (5 - $attempts) . ' kali.',
-            ]);
-        }
-
-        DB::transaction(function () use ($user, $record) {
-            $locked = DB::table('email_otps')
-                ->where('id', $record->id)
+            // Kunci akun pengguna agar proses verifikasi
+            // dan pengiriman OTP tidak saling bertabrakan.
+            DB::table('users')
+                ->where('id', $user->id)
                 ->lockForUpdate()
                 ->first();
 
-            if (
-                !$locked ||
-                $locked->verified_at !== null ||
-                now()->greaterThanOrEqualTo($locked->expires_at) ||
-                $locked->attempts >= 5
-            ) {
-                abort(422, 'OTP sudah tidak berlaku. Silakan minta OTP baru.');
+            // Ambil dan kunci OTP milik pengguna.
+            $record = DB::table('email_otps')
+                ->where('user_id', $user->id)
+                ->whereNull('verified_at')
+                ->lockForUpdate()
+                ->first();
+
+            if (!$record) {
+                return ['status' => 'unavailable'];
             }
 
+            // Periksa masa berlaku OTP.
+            if (now()->greaterThanOrEqualTo($record->expires_at)) {
+                DB::table('email_otps')
+                    ->where('id', $record->id)
+                    ->delete();
+
+                return ['status' => 'expired'];
+            }
+
+            // Periksa batas percobaan.
+            if ($record->attempts >= 5) {
+                DB::table('email_otps')
+                    ->where('id', $record->id)
+                    ->delete();
+
+                return [
+                    'status' => 'limit',
+                    'id' => $record->id,
+                ];
+            }
+
+            // Periksa kode OTP.
+            if (!Hash::check($request->otp, $record->otp_hash)) {
+
+                $attempts = $record->attempts + 1;
+
+                if ($attempts >= 5) {
+                    DB::table('email_otps')
+                        ->where('id', $record->id)
+                        ->delete();
+
+                    return [
+                        'status' => 'limit',
+                        'id' => $record->id,
+                    ];
+                }
+
+                DB::table('email_otps')
+                    ->where('id', $record->id)
+                    ->update([
+                        'attempts' => $attempts,
+                        'updated_at' => now(),
+                    ]);
+
+                return [
+                    'status' => 'wrong',
+                    'remaining' => 5 - $attempts,
+                ];
+            }
+
+            // Tandai OTP sebagai sudah digunakan.
             DB::table('email_otps')
                 ->where('id', $record->id)
                 ->update([
@@ -182,11 +195,42 @@ class EmailOtpController extends Controller
                     'updated_at' => now(),
                 ]);
 
-            // Catat waktu verifikasi terakhir di database.
-            $user->forceFill([
-                'otp_verified_at' => now(),
-            ])->save();
+            // Simpan waktu verifikasi terakhir.
+            DB::table('users')
+                ->where('id', $user->id)
+                ->update([
+                    'otp_verified_at' => now(),
+                ]);
+
+            return ['status' => 'success'];
         });
+
+        // Proses hasil setelah transaksi selesai.
+        if ($result['status'] === 'limit') {
+            return $this->logoutAfterOtpAttemptsExceeded(
+                $request,
+                $result['id']
+            );
+        }
+
+        if ($result['status'] === 'expired') {
+            return back()->withErrors([
+                'otp' => 'OTP sudah kedaluwarsa. Silakan minta OTP baru.',
+            ]);
+        }
+
+        if ($result['status'] === 'unavailable') {
+            return back()->withErrors([
+                'otp' => 'OTP tidak tersedia. Silakan minta OTP baru.',
+            ]);
+        }
+
+        if ($result['status'] === 'wrong') {
+            return back()->withErrors([
+                'otp' => 'Kode OTP salah. Sisa percobaan: '
+                    . $result['remaining'] . ' kali.',
+            ]);
+        }
 
         // Izinkan akses selama sesi login saat ini saja.
         $request->session()->put('otp_verified_this_session', true);

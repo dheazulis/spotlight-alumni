@@ -478,12 +478,6 @@
         </p>
     </header>
 
-    @if (session('status'))
-        <div class="job-alert" role="status">
-            {{ session('status') }}
-        </div>
-    @endif
-
     @if (session('error'))
         <div class="job-error-box" role="alert">
             {{ session('error') }}

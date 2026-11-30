@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -53,6 +54,22 @@ class AuthController extends Controller
         // CAPTCHA hanya boleh digunakan satu kali.
         session()->forget('captcha_answer');
 
+        // Membuat kunci berdasarkan username dan alamat IP.
+        $throttleKey = Str::transliterate(
+            Str::lower(trim($credentials['username'])) . '|' . $request->ip()
+        );
+
+        // Maksimal 5 kali percobaan login.
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withErrors([
+                    'username' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
+                ])
+                ->onlyInput('username');
+        }
+
         $user = User::where('name', $credentials['username'])->first();
 
         if (
@@ -62,32 +79,49 @@ class AuthController extends Controller
                 'password' => $credentials['password'],
             ])
         ) {
+            // Mencatat percobaan login yang gagal.
+            RateLimiter::hit($throttleKey, 60);
+
+            if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+                $seconds = RateLimiter::availableIn($throttleKey);
+
+                return back()
+                    ->withErrors([
+                        'username' => "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik.",
+                    ])
+                    ->onlyInput('username');
+            }
+
+            $remaining = RateLimiter::remaining($throttleKey, 5);
+
             return back()
                 ->withErrors([
-                    'username' => 'Username atau password salah.',
+                    'username' => "Username atau password salah. Sisa percobaan: {$remaining}.",
                 ])
                 ->onlyInput('username');
         }
 
-        $request->session()->regenerate();
+        // Menghapus hitungan kegagalan jika login berhasil.
+        RateLimiter::clear($throttleKey);
+                $request->session()->regenerate();
 
-        $user = Auth::user();
+                $user = Auth::user();
 
-        // Setiap login baru, alumni wajib melakukan verifikasi OTP lagi.
-        if ($user->role === 'alumni') {
-            $request->session()->put('otp_verified_this_session', false);
+                // Setiap login baru, alumni wajib melakukan verifikasi OTP lagi.
+                if ($user->role === 'alumni') {
+                    $request->session()->put('otp_verified_this_session', false);
 
-            DB::table('email_otps')
-                ->where('user_id', $user->id)
-                ->delete();
+                    DB::table('email_otps')
+                        ->where('user_id', $user->id)
+                        ->delete();
 
-            return redirect()
-                ->route('otp.form')
-                ->with(
-                    'status',
-                    'Silakan kirim OTP ke email terdaftar untuk melanjutkan.'
-                );
-        }
+                    return redirect()
+                        ->route('otp.form')
+                        ->with(
+                            'status',
+                            'Silakan kirim OTP ke email terdaftar untuk melanjutkan.'
+                        );
+                }   
 
         $request->session()->forget('otp_verified_this_session');
 
