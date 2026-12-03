@@ -41,26 +41,14 @@ class AlumniProfileController extends Controller
         }
 
         $validated = $request->validate([
-            'tentang_saya' => ['required', 'string', 'max:3000'],
+            'tentang_saya' => ['nullable', 'string', 'max:3000'],
             'pesan_motivasi' => ['required', 'string', 'max:1000'],
             'program_studi' => ['required','in:Matematika,Sistem Informasi,Ilmu Aktuaria',],            'tahun_masuk' => ['required', 'integer', 'min:1990', 'max:' . date('Y')],
+            'tahun_masuk' => ['required', 'integer'],
             'tahun_lulus' => [
                 'required',
                 'integer',
-                'min:1990',
-                'max:' . (date('Y') + 10),
-                function ($attribute, $value, $fail) use ($request) {
-                    $tahunMasuk = $request->input('tahun_masuk');
-
-                    if (
-                        $value !== null &&
-                        $tahunMasuk !== null &&
-                        $tahunMasuk !== '' &&
-                        (int) $value < ((int) $tahunMasuk + 3)
-                    ) {
-                        $fail('Tahun lulus minimal 3 tahun setelah tahun masuk.');
-                    }
-                },
+                'min:' . ((int) $request->tahun_masuk + 3),
             ],
             'status_setelah_lulus' => [
                 'required',

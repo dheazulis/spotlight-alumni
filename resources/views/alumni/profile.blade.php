@@ -121,10 +121,15 @@
                     type="number"
                     id="tahun_lulus"
                     name="tahun_lulus"
-                    value="{{ old('tahun_masuk', $user->tahun_masuk) !== null && old('tahun_masuk', $user->tahun_masuk) !== '' ? (int) old('tahun_masuk', $user->tahun_masuk) + 3 : '' }}"
-                    readonly
+                    min="1993"
+                    max="{{ date('Y') + 10 }}"
+                    value="{{ old('tahun_lulus', $user->tahun_lulus) }}"
+                    required
                 >
-                <small>Tahun lulus otomatis ditetapkan 3 tahun setelah tahun masuk.</small>
+                <small>
+                    Isi tahun lulus secara mandiri. Tahun lulus minimal 3 tahun
+                    setelah tahun masuk.
+                </small>
             </div>
 
             <div class="field">
@@ -136,11 +141,6 @@
                     <option value="Bekerja"
                         @selected(old('status_setelah_lulus', $user->status_setelah_lulus) === 'Bekerja')>
                         Bekerja
-                    </option>
-
-                    <option value="Wirausaha"
-                        @selected(old('status_setelah_lulus', $user->status_setelah_lulus) === 'Wirausaha')>
-                        Wirausaha
                     </option>
 
                     <option value="Melanjutkan Studi"
