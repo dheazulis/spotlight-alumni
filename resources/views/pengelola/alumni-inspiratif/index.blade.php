@@ -1,9 +1,9 @@
 
 @extends('layouts.dashboard')
 
-@section('title', 'Pengajuan Alumni Inspiratif')
+@section('title', 'Pengajuan Alumni Spotlight')
 
-@section('breadcrumb', 'Pengajuan Alumni Inspiratif')
+@section('breadcrumb', 'Pengajuan Alumni Spotlight')
 
 @push('styles')
 <style>
@@ -159,8 +159,8 @@
 <div class="pai-page">
 
     <div class="pai-heading">
-        <h1>Pengajuan Alumni Inspiratif</h1>
-        <p>Ajukan alumni inspiratif untuk periode penayangan setiap tiga bulan.</p>
+        <h1>Pengajuan Alumni Spotlight</h1>
+        <p>Ajukan alumni spotlight untuk periode penayangan setiap tiga bulan.</p>
     </div>
 
     @if ($errors->any())
@@ -177,7 +177,7 @@
 
         <p class="pai-hint">
             Pilih alumni yang sudah melengkapi foto, program studi, tahun lulus,
-            status setelah lulus, dan pesan motivasi. Pengajuan akan diperiksa
+            status setelah lulus, dan quotes. Pengajuan akan diperiksa
             oleh admin sebelum ditampilkan di halaman utama.
         </p>
 

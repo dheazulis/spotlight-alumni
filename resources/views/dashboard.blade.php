@@ -35,7 +35,7 @@
 
             <div class="dh-section-heading">
                 <div>
-                    <h2>Ringkasan Data</h2>
+                    <h2>Statistika Data</h2>
                     <p>Informasi singkat mengenai data alumni dan pengajuan alumni inspiratif.</p>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                     <div class="dh-stat-info">
                         <span>Total Pengajuan</span>
                         <h3>{{ number_format($totalPengajuan, 0, ',', '.') }}</h3>
-                        <small>Pengajuan Alumni Inspiratif</small>
+                        <small>Pengajuan Alumni Spotlight</small>
                     </div>
                 </div>
 
@@ -101,7 +101,6 @@
             <div class="dh-section-heading">
                 <div>
                     <h2>Visualisasi Data</h2>
-                    <p>Grafik untuk membantu melihat persebaran data alumni dan pengajuan.</p>
                 </div>
             </div>
 
@@ -112,7 +111,7 @@
                 <div class="dh-panel">
                     <div class="dh-panel-heading">
                         <div>
-                            <h3>Status Pengajuan Alumni Inspiratif</h3>
+                            <h3>Status Pengajuan Alumni Spotlight</h3>
                             <p>Perbandingan status seluruh pengajuan.</p>
                         </div>
                     </div>
@@ -123,7 +122,7 @@
                         </div>
                     @else
                         <div class="dh-empty">
-                            Belum terdapat data pengajuan Alumni Inspiratif.
+                            Belum terdapat data pengajuan Alumni Spotlight.
                         </div>
                     @endif
 
@@ -154,7 +153,7 @@
                 <div class="dh-panel">
                     <div class="dh-panel-heading">
                         <div>
-                            <h3>Alumni Berdasarkan Program Studi</h3>
+                            <h3>Grafik Alumni Per Program Studi</h3>
                             <p>Jumlah alumni pada setiap program studi.</p>
                         </div>
                     </div>
@@ -176,8 +175,8 @@
                 <div class="dh-panel">
                     <div class="dh-panel-heading">
                         <div>
-                            <h3>Alumni Berdasarkan Tahun Lulus</h3>
-                            <p>Persebaran jumlah alumni berdasarkan tahun kelulusan.</p>
+                            <h3>Jumlah Alumni Berdasarkan Tahun Lulus</h3>
+                            <p>Perkembangan jumlah alumni berdasarkan tahun kelulusan.</p>
                         </div>
                     </div>
 
@@ -274,6 +273,7 @@
                         <p>NIM: {{ $alumni->nim ?? '-' }}</p>
                         <p>{{ $alumni->program_studi ?? 'Program studi belum diisi' }}</p>
                         <p>Angkatan {{ $alumni->tahun_masuk ?? '-' }}</p>
+                        <p>Angkatan Wisuda {{ $alumni->angkatan_wisuda ?? '-' }}</p>
                         <p>Alumni Tahun {{ $alumni->tahun_lulus ?? '-' }}</p>
 
                         <span class="dh-profile-status">
@@ -317,12 +317,16 @@
                         <strong>{{ $alumni->tahun_masuk ?? '-' }}</strong>
                     </div>
 
-                    <div class="dh-data-item">
-                        <small>Tahun Lulus</small>
-                        <strong>{{ $alumni->tahun_lulus ?? '-' }}</strong>
-                    </div>
-
+                <div class="dh-data-item">
+                    <small>Angkatan Wisuda</small>
+                    <strong>{{ $alumni->angkatan_wisuda ?? '-' }}</strong>
                 </div>
+
+                <div class="dh-data-item">
+                    <small>Tahun Lulus</small>
+                    <strong>{{ $alumni->tahun_lulus ?? '-' }}</strong>
+                </div>
+
             </div>
 
             <a href="{{ route('alumni.profile') }}" class="dh-primary-button">

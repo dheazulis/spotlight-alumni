@@ -23,6 +23,8 @@ class User extends Authenticatable
         'program_studi',
         'tahun_masuk',
         'tahun_lulus',
+        'angkatan_wisuda',
+        'profil_terakhir_diisi_pada',
         'nomor_hp',
         'status_setelah_lulus',
         'pesan_motivasi',
@@ -39,6 +41,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'profil_terakhir_diisi_pada' => 'datetime',
         ];
     }
 

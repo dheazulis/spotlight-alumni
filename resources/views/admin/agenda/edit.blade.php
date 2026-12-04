@@ -228,21 +228,16 @@
 <div class="agenda-form-page">
 
     <a href="{{ route('admin.agenda.index') }}" class="agenda-back">
-        ← Kembali ke Daftar Agenda
+        ← Kembali ke Daftar Newsletter
     </a>
 
     <header class="agenda-form-heading">
         <p class="sd-eyebrow">Publikasi Fakultas</p>
-        <h1>Edit Agenda</h1>
-        <p>Perbarui informasi agenda kegiatan Fakultas Sains dan Teknologi.</p>
+        <h1>Edit Newsletter</h1>
+        <p>Perbarui informasi kegiatan alumni Fakultas Sains dan Teknologi.</p>
     </header>
 
     <section class="agenda-form-card">
-
-        <div class="agenda-form-card-head">
-            <h2>Edit Agenda Kegiatan</h2>
-            <p>Perbarui informasi agenda kegiatan.</p>
-        </div>
 
         <div class="agenda-form-body">
 
@@ -268,7 +263,7 @@
 
                 <div class="mb-3">
                     <label class="form-label" for="judul">
-                        Judul Agenda
+                        Judul Newsletter
                     </label>
 
                     <input
@@ -403,7 +398,7 @@
 
                 <div class="mb-4">
                     <label class="form-label" for="gambar">
-                        Gambar Sampul Agenda
+                        Gambar Sampul Newsletter
                     </label>
 
                     @if (isset($agenda) && $agenda->gambar)

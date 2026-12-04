@@ -100,6 +100,11 @@
                 </div>
 
                 <div>
+                    <small>Angkatan Wisuda</small>
+                    <strong>{{ $alumni->angkatan_wisuda ?: '-' }}</strong>
+                </div>
+
+                <div>
                     <small>Tahun Lulus</small>
                     <strong>{{ $alumni->tahun_lulus ?: '-' }}</strong>
                 </div>

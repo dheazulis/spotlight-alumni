@@ -162,6 +162,13 @@ Route::get('/dashboard', function () {
         $jumlahAktif = (clone $profilAktifQuery)->count();
 
         $jumlahPasif = max(0, $totalAlumni - $jumlahAktif);
+        // Alumni Pasif: tidak memperbarui profil selama 6 bulan atau lebih
+        $batasWaktuPasif = now()->subMonths(6);
+
+        $jumlahAlumniPasif = (clone $alumni)
+            ->whereNotNull('profil_terakhir_diisi_pada')
+            ->where('profil_terakhir_diisi_pada', '<=', $batasWaktuPasif)
+            ->count();
 
         $alumniPerProdi = (clone $alumni)
             ->whereNotNull('program_studi')
@@ -182,6 +189,7 @@ Route::get('/dashboard', function () {
             'jumlahMencariKerja',
             'jumlahAktif',
             'jumlahPasif',
+            'jumlahAlumniPasif',
             'alumniPerProdi'
         ));
     }

@@ -323,7 +323,7 @@
 
                 <p> Sistem Informasi Alumni Fakultas Sains dan Teknologi </p>
                 <p> Universitas Islam Negeri Imam Bonjol Padang. </p>
-                <p> Terhubung, berbagi informasi, dan membangun relasi bersama alumni.</p>
+                <p> Wadah berbagi informasi dan membangun relasi bersama alumni.</p>
             </div>
         </section>
 

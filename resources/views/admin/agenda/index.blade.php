@@ -240,7 +240,7 @@
         <div>
             <p class="sd-eyebrow">Publikasi Fakultas</p>
             <h1>Kelola Newsletter</h1>
-            <p>Kelola informasi dan publikasi kegiatan Fakultas Sains dan Teknologi.</p>
+            <p>Kelola informasi dan publikasi kegiatan alumni Fakultas Sains dan Teknologi.</p>
         </div>
 
         <a href="{{ route('admin.agenda.create') }}"

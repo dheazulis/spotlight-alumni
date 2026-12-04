@@ -240,14 +240,14 @@
         <h1>Selamat datang, {{ auth()->user()->name }}</h1>
         <p>
             Pantau perkembangan data dan status alumni Fakultas Sains dan Teknologi
-            melalui ringkasan berikut.
+            melalui statistika berikut.
         </p>
     </header>
 
     {{-- Ringkasan Alumni --}}
     <section aria-labelledby="ad-stat-heading">
         <div class="ad-section-title">
-            <h2 id="ad-stat-heading">Ringkasan Alumni</h2>
+            <h2 id="ad-stat-heading">Statistika Alumni</h2>
             <p>Statistik diperbarui otomatis berdasarkan data alumni yang tersimpan.</p>
         </div>
 
@@ -267,7 +267,7 @@
             <article class="ad-stat">
                 <div class="ad-stat-label">
                     <span class="ad-stat-icon">📄</span>
-                    Pertumbuhan Lulusan
+                    Pertumbuhan jumlah Lulusan
                 </div>
                 <div class="ad-stat-value">
                     {{ $persentasePertumbuhan === null ? '—' : number_format(abs($persentasePertumbuhan), 1, ',', '.') . '%' }}
@@ -332,12 +332,28 @@
             <article class="ad-stat">
                 <div class="ad-stat-label">
                     <span class="ad-stat-icon">⏸️</span>
-                    Alumni Pasif
+                    Alumni Data Profil Belum Lengkap
                 </div>
                 <div class="ad-stat-value">
                     {{ number_format($jumlahPasif, 0, ',', '.') }}
                 </div>
                 <div class="ad-stat-note">Data inti profil belum lengkap</div>
+            </article>
+
+            {{-- Card Alumni Pasif --}}
+            <article class="ad-stat">
+                <div class="ad-stat-label">
+                    <span class="ad-stat-icon">⏸️</span>
+                    Alumni Pasif
+                </div>
+
+                <div class="ad-stat-value">
+                    {{ number_format($jumlahAlumniPasif, 0, ',', '.') }}
+                </div>
+
+                <div class="ad-stat-note">
+                    Tidak memperbarui profil selama 6 bulan atau lebih
+                </div>
             </article>
 
         </div>
@@ -392,10 +408,7 @@
 
         <div class="ad-definition">
             <strong>Catatan:</strong>
-            Pertumbuhan dihitung dari jumlah alumni berdasarkan tahun lulus tahun ini
-            dibanding tahun lalu. Alumni aktif berarti telah mengisi program studi,
-            tahun lulus dan status setelah lulus. Status “Belum Bekerja”
-            ditampilkan sebagai mencari kerja.
+            Pertumbuhan data alumni dihitung berdasarkan jumlah kelulusan per angkatan.
         </div>
     </section>
 

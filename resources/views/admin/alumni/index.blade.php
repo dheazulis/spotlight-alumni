@@ -1,3 +1,4 @@
+
 @extends('layouts.dashboard')
 
 @section('title', 'Data Alumni')
@@ -6,7 +7,9 @@
 @section('content')
 @php
     $isAdmin = auth()->user()->role === 'admin';
-    $routeIndex = $isAdmin ? route('admin.alumni.index') : route('pengelola.alumni.index');
+    $routeIndex = $isAdmin
+        ? route('admin.alumni.index')
+        : route('pengelola.alumni.index');
 @endphp
 
 <div class="da-page">
@@ -24,13 +27,16 @@
         @endif
     </div>
 
+    {{-- FILTER DAN PENCARIAN --}}
     <form class="da-filter-panel" action="{{ $routeIndex }}" method="GET">
+
         <label class="da-filter-field">
-            <span>Jurusan</span>
+            <span>Prodi</span>
             <select name="jurusan">
-                <option value="">Semua Jurusan</option>
+                <option value="">Semua Prodi</option>
                 @foreach ($daftarJurusan as $itemJurusan)
-                    <option value="{{ $itemJurusan }}" @selected($jurusan === $itemJurusan)>
+                    <option value="{{ $itemJurusan }}"
+                        @selected($jurusan === $itemJurusan)>
                         {{ $itemJurusan }}
                     </option>
                 @endforeach
@@ -42,7 +48,8 @@
             <select name="tahun_lulus">
                 <option value="">Semua Tahun Lulus</option>
                 @foreach ($daftarTahunLulus as $itemTahun)
-                    <option value="{{ $itemTahun }}" @selected((string) $tahunLulus === (string) $itemTahun)>
+                    <option value="{{ $itemTahun }}"
+                        @selected((string) $tahunLulus === (string) $itemTahun)>
                         {{ $itemTahun }}
                     </option>
                 @endforeach
@@ -54,7 +61,8 @@
             <select name="status">
                 <option value="">Semua Status</option>
                 @foreach ($daftarStatus as $itemStatus)
-                    <option value="{{ $itemStatus }}" @selected($status === $itemStatus)>
+                    <option value="{{ $itemStatus }}"
+                        @selected($status === $itemStatus)>
                         {{ $itemStatus }}
                     </option>
                 @endforeach
@@ -65,19 +73,29 @@
             <span>Cari Alumni</span>
             <div class="da-search-control">
                 <span aria-hidden="true">⌕</span>
-                <input type="search" name="cari" value="{{ $kataKunci }}" placeholder="Cari nama alumni, NIM, email...">
+                <input
+                    type="search"
+                    name="cari"
+                    value="{{ $kataKunci }}"
+                    placeholder="Cari nama alumni, NIM, email..."
+                >
             </div>
         </label>
 
         <div class="da-filter-actions">
-            <button type="submit" class="da-primary-button">Terapkan</button>
+            <button type="submit" class="da-primary-button">
+                Terapkan
+            </button>
 
             @if ($kataKunci || $jurusan || $tahunLulus || $status)
-                <a href="{{ $routeIndex }}" class="da-reset-button">Reset</a>
+                <a href="{{ $routeIndex }}" class="da-reset-button">
+                    Reset
+                </a>
             @endif
         </div>
     </form>
 
+    {{-- TABEL DATA ALUMNI --}}
     <section class="da-table-card">
         <div class="da-table-topline">
             <div>
@@ -87,7 +105,10 @@
                     dari {{ $alumni->total() }} alumni
                 </p>
             </div>
-            <span class="da-total-pill">{{ $alumni->total() }} Alumni</span>
+
+            <span class="da-total-pill">
+                {{ $alumni->total() }} Alumni
+            </span>
         </div>
 
         <div class="da-table-wrap">
@@ -97,8 +118,8 @@
                         <th class="da-number">No.</th>
                         <th>Nama</th>
                         <th>NIM</th>
-                        <th>Jurusan</th>
-                        <th>Tahun Lulus</th>
+                        <th>Prodi</th>
+                        <th>Angkatan/Tahun Lulus</th>
                         <th>Status</th>
                         <th class="da-actions-heading">Aksi</th>
                     </tr>
@@ -108,14 +129,18 @@
                     @forelse ($alumni as $item)
                         @php
                             $statusLabel = $item->status_setelah_lulus ?: 'Belum diisi';
-                            $statusClass = str_contains(strtolower($statusLabel), 'kerja')
-                                || str_contains(strtolower($statusLabel), 'bekerja')
+
+                            $statusClass = str_contains(strtolower($statusLabel), 'bekerja')
                                 ? 'working'
-                                : (str_contains(strtolower($statusLabel), 'wirausaha') ? 'business' : 'other');
+                                : (str_contains(strtolower($statusLabel), 'wirausaha')
+                                    ? 'business'
+                                    : 'other');
                         @endphp
 
                         <tr>
-                            <td class="da-number">{{ $alumni->firstItem() + $loop->index }}</td>
+                            <td class="da-number">
+                                {{ $alumni->firstItem() + $loop->index }}
+                            </td>
 
                             <td>
                                 <strong class="da-name">{{ $item->name }}</strong>
@@ -123,53 +148,68 @@
                             </td>
 
                             <td>{{ $item->nim ?: '—' }}</td>
+
                             <td>{{ $item->program_studi ?: '—' }}</td>
-                            <td>{{ $item->tahun_lulus ?: '—' }}</td>
 
                             <td>
-                                <span class="da-status {{ $statusClass }}">{{ $statusLabel }}</span>
+                                {{ $item->angkatan_wisuda ?: '—' }}
+                                /
+                                {{ $item->tahun_lulus ?: '—' }}
                             </td>
 
-                <td>
-                    <div class="da-row-actions">
+                            <td>
+                                <span class="da-status {{ $statusClass }}">
+                                    {{ $statusLabel }}
+                                </span>
+                            </td>
 
-                        @if ($isAdmin)
-                            <a href="{{ route('admin.alumni.show', $item->id) }}"
-                                class="da-icon-action"
-                                title="Lihat detail alumni"
-                                aria-label="Lihat detail alumni">
-                                <span aria-hidden="true">◉</span>
-                            </a>
+                            <td>
+                                <div class="da-row-actions">
+                                    @if ($isAdmin)
+                                        <a
+                                            href="{{ route('admin.alumni.show', $item->id) }}"
+                                            class="da-icon-action"
+                                            title="Lihat detail alumni"
+                                            aria-label="Lihat detail alumni"
+                                        >
+                                            <span aria-hidden="true">◉</span>
+                                        </a>
 
-                            <a href="{{ route('admin.alumni.edit', $item->id) }}"
-                                class="da-icon-action"
-                                title="Edit alumni"
-                                aria-label="Edit alumni">✎</a>
+                                        <a
+                                            href="{{ route('admin.alumni.edit', $item->id) }}"
+                                            class="da-icon-action"
+                                            title="Edit alumni"
+                                            aria-label="Edit alumni"
+                                        >✎</a>
 
-                            <form action="{{ route('admin.alumni.destroy', $item->id) }}"
-                                method="POST"
-                                onsubmit="return confirm('Yakin ingin menghapus akun alumni ini?')">
-                                @csrf
-                                @method('DELETE')
+                                        <form
+                                            action="{{ route('admin.alumni.destroy', $item->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus akun alumni ini?')"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
 
-                                <button type="submit"
-                                    class="da-icon-action danger"
-                                    title="Hapus alumni"
-                                    aria-label="Hapus alumni">⌫</button>
-                            </form>
-
-                        @else
-                            <a href="{{ route('pengelola.alumni.show', $item->id) }}"
-                                class="da-icon-action"
-                                title="Lihat detail alumni"
-                                aria-label="Lihat detail alumni">
-                                <span aria-hidden="true">◉</span>
-                            </a>
-                        @endif
-
-                    </div>
-                </td>
-            </tr>
+                                            <button
+                                                type="submit"
+                                                class="da-icon-action danger"
+                                                title="Hapus alumni"
+                                                aria-label="Hapus alumni"
+                                            >⌫</button>
+                                        </form>
+                                    @else
+                                        <a
+                                            href="{{ route('pengelola.alumni.show', $item->id) }}"
+                                            class="da-icon-action"
+                                            title="Lihat detail alumni"
+                                            aria-label="Lihat detail alumni"
+                                        >
+                                            <span aria-hidden="true">◉</span>
+                                        </a>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
                     @empty
                         <tr>
                             <td colspan="7" class="da-empty">

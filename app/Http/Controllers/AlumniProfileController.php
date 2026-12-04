@@ -43,13 +43,14 @@ class AlumniProfileController extends Controller
         $validated = $request->validate([
             'tentang_saya' => ['nullable', 'string', 'max:3000'],
             'pesan_motivasi' => ['required', 'string', 'max:1000'],
-            'program_studi' => ['required','in:Matematika,Sistem Informasi,Ilmu Aktuaria',],            'tahun_masuk' => ['required', 'integer', 'min:1990', 'max:' . date('Y')],
-            'tahun_masuk' => ['required', 'integer'],
+            'program_studi' => ['required','in:Matematika,Sistem Informasi,Ilmu Aktuaria',],            
+            'tahun_masuk' => ['required', 'integer', 'min:1990', 'max:' . date('Y')],
             'tahun_lulus' => [
                 'required',
                 'integer',
                 'min:' . ((int) $request->tahun_masuk + 3),
             ],
+            'angkatan_wisuda' => ['required', 'integer', 'min:1'],
             'status_setelah_lulus' => [
                 'required',
                 'in:Bekerja,Wirausaha,Melanjutkan Studi,Belum Bekerja',
@@ -65,6 +66,10 @@ class AlumniProfileController extends Controller
         $user->update(
             collect($validated)->except('foto_profil')->all()
         );
+
+        // Catat tanggal dan waktu terakhir alumni mengisi profil
+        $user->profil_terakhir_diisi_pada = now();
+        $user->save();
 
         if ($request->hasFile('foto_profil')) {
             // Simpan foto baru terlebih dahulu

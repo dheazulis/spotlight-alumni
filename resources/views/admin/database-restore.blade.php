@@ -123,7 +123,7 @@
 
             <div class="warning">
                 <strong>Perhatian!</strong>
-                Restore akan mengganti data database saat ini dengan data
+                Restore akan mengganti database saat ini dengan data
                 dari file backup yang dipilih. Sistem akan membuat backup
                 pengaman terlebih dahulu sebelum proses pemulihan.
             </div>

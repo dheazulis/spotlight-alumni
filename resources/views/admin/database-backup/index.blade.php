@@ -340,33 +340,6 @@
             </div>
         </div>
 
-        {{-- MENU RESTORE KHUSUS ADMIN --}}
-        @if (auth()->user()->role === 'admin')
-
-            <div class="card mb-4">
-                <div class="card-body">
-
-                    <h5 class="section-title mb-2 text-danger">
-                        Restore Database
-                    </h5>
-
-                    <p class="text-muted mb-3">
-                        Pulihkan database menggunakan salah satu file backup ZIP
-                        yang telah tersimpan.
-                    </p>
-
-                    <a
-                        href="{{ route('admin.database-restore.index') }}"
-                        class="btn btn-danger"
-                    >
-                        Buka Halaman Restore
-                    </a>
-
-                </div>
-            </div>
-
-        @endif
-
         {{-- KEMBALI KE DASHBOARD --}}
         <a href="{{ route('dashboard') }}" class="back">
             ← Kembali ke Dashboard

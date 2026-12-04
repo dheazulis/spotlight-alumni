@@ -14,7 +14,7 @@
     <section class="fa-card">
         <h2>Informasi Akun Alumni</h2>
         <p class="fa-card-description">
-            Perbarui nama atau password akun alumni. NIM dan email bersifat tetap.
+            Perbarui nama atau password akun alumni. NIM bersifat tetap.
         </p>
 
         @if ($errors->any())
@@ -63,7 +63,6 @@
                     type="email"
                     id="email"
                     value="{{ $alumni->email }}"
-                    readonly
                 >
                 <p class="fa-help">
                     Email tidak dapat diubah melalui halaman ini.

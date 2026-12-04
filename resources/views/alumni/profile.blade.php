@@ -133,6 +133,23 @@
             </div>
 
             <div class="field">
+                <label for="angkatan_wisuda">Angkatan Wisuda</label>
+                <input
+                    type="number"
+                    id="angkatan_wisuda"
+                    name="angkatan_wisuda"
+                    min="1"
+                    step="1"
+                    value="{{ old('angkatan_wisuda', $user->angkatan_wisuda) }}"
+                    placeholder="Contoh: 1"
+                    required
+                >
+                <small>
+                    Isi nomor angkatan wisuda kamu, misalnya 1, 2, 3, dan seterusnya.
+                </small>
+            </div>
+
+            <div class="field">
                 <label for="status_setelah_lulus">Status Setelah Lulus</label>
 
                 <select id="status_setelah_lulus" name="status_setelah_lulus">

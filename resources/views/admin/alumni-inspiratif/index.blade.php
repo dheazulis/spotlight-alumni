@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Persetujuan Alumni Inspiratif')
-@section('breadcrumb', 'Persetujuan Alumni Inspiratif')
+@section('title', 'Persetujuan Alumni Spotlight')
+@section('breadcrumb', 'Persetujuan Alumni Spotlight')
 
 @push('styles')
 <style>
@@ -367,10 +367,10 @@
     <header class="ai-heading">
         <p class="ai-eyebrow">Verifikasi dan Publikasi</p>
 
-        <h1>Persetujuan Alumni Inspiratif</h1>
+        <h1>Persetujuan Alumni Spotlight</h1>
 
         <p>
-            Periksa pengajuan dari Pengelola Data sebelum alumni inspiratif
+            Periksa pengajuan dari Pengelola Data sebelum alumni spotlight
             ditampilkan pada halaman utama.
         </p>
     </header>
@@ -390,9 +390,6 @@
         <div class="ai-panel-head">
             <div>
                 <h2 id="ai-list-heading">Daftar Pengajuan</h2>
-                <p>
-                    Pengajuan yang menunggu keputusan ditampilkan lebih dahulu.
-                </p>
             </div>
 
             <span class="ai-total">
@@ -408,7 +405,7 @@
                         <th>Alumni</th>
                         <th>Periode Penayangan</th>
                         <th>Pengaju</th>
-                        <th>Pesan Motivasi</th>
+                        <th>Quotes</th>
                         <th>Status</th>
                         <th>Keputusan Admin</th>
                     </tr>
@@ -565,7 +562,7 @@
 
                         <tr>
                             <td class="ai-empty" colspan="6">
-                                Belum ada pengajuan Alumni Inspiratif.
+                                Belum ada pengajuan Alumni Spotlight.
                             </td>
                         </tr>
 
