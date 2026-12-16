@@ -1,9 +1,9 @@
 
 @extends('layouts.dashboard')
 
-@section('title', 'Pengajuan Alumni Spotlight')
+@section('title', 'Kandidat Alumni Spotlight')
 
-@section('breadcrumb', 'Pengajuan Alumni Spotlight')
+@section('breadcrumb', 'Kandidat Alumni Spotlight')
 
 @push('styles')
 <style>
@@ -159,13 +159,13 @@
 <div class="pai-page">
 
     <div class="pai-heading">
-        <h1>Pengajuan Alumni Spotlight</h1>
-        <p>Ajukan alumni spotlight untuk periode penayangan setiap tiga bulan.</p>
+        <h1>Kandidat Alumni Spotlight</h1>
+        <p>Kandidat alumni spotlight untuk periode penayangan setiap tiga bulan.</p>
     </div>
 
     @if ($errors->any())
         <div class="pai-card">
-            <strong>Pengajuan belum berhasil.</strong>
+            <strong>Kandidat belum berhasil.</strong>
             <p class="pai-hint">
                 Periksa kembali informasi yang ditandai pada formulir.
             </p>
@@ -173,11 +173,11 @@
     @endif
 
     <section class="pai-card">
-        <h2>Form Pengajuan</h2>
+        <h2>Form Kandidat</h2>
 
         <p class="pai-hint">
             Pilih alumni yang sudah melengkapi foto, program studi, tahun lulus,
-            status setelah lulus, dan quotes. Pengajuan akan diperiksa
+            status setelah lulus, dan quotes. Kandidat akan diperiksa
             oleh admin sebelum ditampilkan di halaman utama.
         </p>
 
@@ -213,7 +213,7 @@
 
             @if ($alumni->isEmpty())
                 <p class="pai-hint">
-                    Belum ada alumni yang memenuhi persyaratan pengajuan.
+                    Belum ada alumni yang memenuhi persyaratan kandidat.
                 </p>
             @endif
 
@@ -265,16 +265,16 @@
                 class="pai-button"
                 {{ $alumni->isEmpty() ? 'disabled' : '' }}
             >
-                Kirim Pengajuan ke Admin
+                Kirim Kandidat ke Admin
             </button>
         </form>
     </section>
 
     <section class="pai-card">
-        <h2>Riwayat Pengajuan Saya</h2>
+        <h2>Riwayat Kandidat Saya</h2>
 
         <p class="pai-hint">
-            Riwayat pengajuan tetap tersimpan meskipun periode penayangannya
+            Riwayat kandidat tetap tersimpan meskipun periode penayangannya
             telah berakhir.
         </p>
 
@@ -390,7 +390,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5">Belum ada pengajuan.</td>
+                            <td colspan="5">Belum ada kandidat.</td>
                         </tr>
                     @endforelse
                 </tbody>

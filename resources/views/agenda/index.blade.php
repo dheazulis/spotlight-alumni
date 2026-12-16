@@ -214,7 +214,7 @@
             <div>
                 <span class="sp-eyebrow">Informasi Alumni FST</span>
                 <h1>Newsletter</h1>
-                <p>Informasi kegiatan, berita, dan kabar terbaru Fakultas Sains dan Teknologi.</p>
+                <p>Informasi kegiatan dan berita terbaru Alumni Fakultas Sains dan Teknologi.</p>
             </div>
 
             <div class="sp-newsletter-count">
@@ -303,7 +303,7 @@
         </a>
 
         <p>Portal informasi, jejaring, dan pengembangan alumni Fakultas Sains dan Teknologi.</p>
-        <small>© {{ date('Y') }} Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
+        <small>© Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
     </footer>
 
 </body>

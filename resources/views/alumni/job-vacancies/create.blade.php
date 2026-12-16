@@ -1,19 +1,19 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Ajukan Lowongan Kerja')
-@section('breadcrumb', 'Ajukan Lowongan Kerja')
+@section('title', 'Informasi Lowongan Kerja')
+@section('breadcrumb', 'Informasi Lowongan Kerja')
 
 @section('content')
 <div class="job-page">
     <div class="page-heading">
-        <h1>Ajukan Lowongan Kerja</h1>
-        <p>Isi informasi lowongan dengan benar. Pengajuan akan diperiksa oleh admin sebelum dipublikasikan.</p>
+        <h1>Informasi Lowongan Kerja</h1>
+        <p>Isi informasi loker dengan benar. Informasi akan diperiksa oleh admin sebelum dipublikasikan.</p>
     </div>
 
     <section class="job-card">
         <div class="notice">
             Lowongan yang kamu kirim tidak langsung tampil ke publik.
-            Tunggu sampai admin menyetujui pengajuan.
+            Tunggu sampai admin menerima informasi.
         </div>
 
         @if ($errors->any())
@@ -134,7 +134,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn-primary">
-                    Kirim Pengajuan
+                    Kirim Informasi
                 </button>
 
                 <a

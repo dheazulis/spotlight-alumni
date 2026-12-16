@@ -15,7 +15,6 @@
 <div class="da-page">
     <div class="da-heading">
         <div>
-            <span class="da-eyebrow">PENGELOLAAN DATA</span>
             <h1>Data Alumni</h1>
             <p>Kelola dan telusuri data alumni Fakultas Sains dan Teknologi.</p>
         </div>

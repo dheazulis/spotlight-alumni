@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Persetujuan Alumni Spotlight')
-@section('breadcrumb', 'Persetujuan Alumni Spotlight')
+@section('title', 'Kandidat Alumni Inspiratif')
+@section('breadcrumb', 'Kandidat Alumni Inspiratif')
 
 @push('styles')
 <style>
@@ -365,19 +365,12 @@
 <div class="ai-page">
 
     <header class="ai-heading">
-        <p class="ai-eyebrow">Verifikasi dan Publikasi</p>
-
-        <h1>Persetujuan Alumni Spotlight</h1>
-
-        <p>
-            Periksa pengajuan dari Pengelola Data sebelum alumni spotlight
-            ditampilkan pada halaman utama.
-        </p>
+        <h1>Kandidat Alumni Spotlight</h1>
     </header>
 
     @if ($errors->any())
         <section class="ai-error-box" role="alert">
-            <strong>Pengajuan belum berhasil diproses.</strong>
+            <strong>Kandidat belum berhasil diproses.</strong>
 
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
@@ -389,11 +382,11 @@
 
         <div class="ai-panel-head">
             <div>
-                <h2 id="ai-list-heading">Daftar Pengajuan</h2>
+                <h2 id="ai-list-heading">Daftar Kandidat</h2>
             </div>
 
             <span class="ai-total">
-                {{ $pengajuan->total() }} pengajuan
+                {{ $pengajuan->total() }} Kandidat
             </span>
         </div>
 
@@ -514,7 +507,7 @@
                                             class="ai-button ai-button-approve"
                                             type="submit"
                                         >
-                                            ✓ Setujui Pengajuan
+                                            ✓ Setujui Kandidat
                                         </button>
                                     </form>
 
@@ -537,7 +530,7 @@
                                             class="ai-button ai-button-reject"
                                             type="submit"
                                         >
-                                            ✕ Tolak Pengajuan
+                                            ✕ Tolak Kandidat
                                         </button>
                                     </form>
 
@@ -562,7 +555,7 @@
 
                         <tr>
                             <td class="ai-empty" colspan="6">
-                                Belum ada pengajuan Alumni Spotlight.
+                                Belum ada Kandidat Alumni Spotlight.
                             </td>
                         </tr>
 

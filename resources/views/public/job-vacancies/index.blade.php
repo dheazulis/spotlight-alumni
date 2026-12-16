@@ -418,7 +418,7 @@
         </a>
 
         <p>Portal informasi, jejaring, dan pengembangan alumni Fakultas Sains dan Teknologi.</p>
-        <small>© {{ date('Y') }} Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
+        <small>© Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
     </footer>
 
 </body>

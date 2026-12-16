@@ -1,20 +1,20 @@
 
 @extends('layouts.dashboard')
 
-@section('title', 'Pengajuan Lowongan Kerja')
-@section('breadcrumb', 'Pengajuan Lowongan Kerja')
+@section('title', 'Informasi Lowongan Kerja')
+@section('breadcrumb', 'Informasi Lowongan Kerja')
 
 @section('content')
 <div class="job-page">
 
     <div class="page-heading">
         <div>
-            <h1>Pengajuan Informasi Lowongan Kerja</h1>
-            <p>Kelola dan pantau status pengajuan lowongan kerja yang kamu kirim.</p>
+            <h1>Informasi Lowongan Kerja</h1>
+            <p>Kelola dan pantau status informasi lowongan kerja yang kamu kirim.</p>
         </div>
 
         <a href="{{ route('alumni.job-vacancies.create') }}" class="btn-primary">
-            + Ajukan Lowongan
+            + Kirim Informasi Loker
         </a>
     </div>
 
@@ -27,12 +27,12 @@
     <div class="table-card">
         <div class="table-heading">
             <div>
-                <h2>Daftar Pengajuan</h2>
-                <p>Informasi lowongan kerja yang telah kamu ajukan.</p>
+                <h2>Daftar Informasi</h2>
+                <p>Informasi lowongan kerja yang telah kamu kirim.</p>
             </div>
 
             <span class="total-data">
-                Total: {{ $lowongans->count() }} pengajuan
+                Total: {{ $lowongans->count() }} informasi
             </span>
         </div>
 
@@ -106,7 +106,7 @@
                                         <form
                                             action="{{ route('alumni.job-vacancies.destroy', $lowongan) }}"
                                             method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus pengajuan ini?')"
+                                            onsubmit="return confirm('Yakin ingin menghapus informasi ini?')"
                                         >
                                             @csrf
                                             @method('DELETE')
@@ -127,7 +127,7 @@
                         >
                             <td colspan="8">
                                 <div class="detail-content">
-                                    <h3>Detail Pengajuan Lowongan</h3>
+                                    <h3>Detail Informasi Loker</h3>
 
                                     <div class="detail-grid">
                                         <div>
@@ -210,10 +210,10 @@
                     @empty
                         <tr>
                             <td colspan="8" class="empty-data">
-                                <h3>Belum Ada Pengajuan</h3>
+                                <h3>Belum Ada Informasi</h3>
                                 <p>
-                                    Kamu belum mengajukan lowongan kerja.
-                                    Klik tombol Ajukan Lowongan untuk memulai.
+                                    Kamu belum mengirimkan informasi lowongan kerja.
+                                    Klik tombol Kirim Informasi Loker untuk memulai.
                                 </p>
                             </td>
                         </tr>

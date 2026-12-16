@@ -236,7 +236,6 @@
 
     {{-- Header Dashboard --}}
     <header class="ad-welcome">
-        <p class="ad-eyebrow">Panel Administrator</p>
         <h1>Selamat datang, {{ auth()->user()->name }}</h1>
         <p>
             Pantau perkembangan data dan status alumni Fakultas Sains dan Teknologi

@@ -16,8 +16,6 @@
 
         <section class="dh-welcome">
             <div>
-                <span class="dh-eyebrow">PANEL PENGELOLA DATA</span>
-
                 <h1>
                     Selamat Datang, {{ auth()->user()->name }}
                 </h1>

@@ -28,7 +28,7 @@
             <div class="sp-hero-content">
                 <span class="sp-kicker">SPOTLIGHT ALUMNI FST</span>
                 <h1>Shining Beyond Campus</h1>
-                <p>Kenali perjalanan, cerita, dan pencapaian alumni FST yang telah melangkah lebih jauh.</p>
+                <p>Mampu memberikan dampak nyata dan menonjol di masyarakat luas maupun tingkat global.</p>
                 <div class="sp-hero-actions">
                     <a class="sp-button sp-button-light" href="{{ route('public.alumni-directory.index') }}">Jelajahi Direktori <span aria-hidden="true">→</span></a>
                     <a class="sp-hero-link" href="{{ route('public.job-vacancies.index') }}">Lihat peluang karier</a>
@@ -87,14 +87,14 @@
 
         <section class="sp-section sp-directory-section">
             <div class="sp-directory-panel">
-                <div><span class="sp-eyebrow">Direktori Alumni</span><h2>Kenali Alumni FST</h2><p>Temukan profil dan perjalanan alumni Fakultas Sains dan Teknologi.</p></div>
+                <div><span class="sp-eyebrow">Direktori Alumni</span><h2>Jejak Alumni FST</h2><p>Temukan profil dan perjalanan alumni Fakultas Sains dan Teknologi.</p></div>
                 <a class="sp-button sp-button-green" href="{{ route('public.alumni-directory.index') }}">Buka Direktori <span aria-hidden="true">→</span></a>
             </div>
         </section>
 
         <section class="sp-section" id="newsletter">
             <div class="sp-section-heading sp-heading-row">
-                <div><span class="sp-eyebrow">Informasi Alumni</span><h2>Newsletter</h2><p>Informasi dan kabar terbaru dari alumni Fakultas Sains dan Teknologi.</p></div>
+                <div><span class="sp-eyebrow">Informasi Alumni</span><h2>Newsletter</h2><p>Informasi kegiatan dan kabar terbaru dari alumni Fakultas Sains dan Teknologi.</p></div>
                 <a class="sp-text-link" href="{{ route('agenda.index') }}">Lihat semua informasi <span aria-hidden="true">→</span></a>
             </div>
             @if(isset($agendas) && $agendas->isNotEmpty())

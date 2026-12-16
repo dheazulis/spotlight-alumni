@@ -23,8 +23,8 @@
                     <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><span class="sd-nav-icon">⌂</span>Dashboard</a>
                     @if($currentRole === 'admin')
                         <a href="{{ route('admin.alumni.index') }}" class="{{ request()->routeIs('admin.alumni.*') ? 'active' : '' }}"><span class="sd-nav-icon">♙</span>Data Alumni</a>
-                        <a href="{{ route('admin.alumni-inspiratif.index') }}" class="{{ request()->routeIs('admin.alumni-inspiratif.*') ? 'active' : '' }}"><span class="sd-nav-icon">✦</span>Persetujuan Alumni</a>
-                        <a href="{{ route('admin.job-vacancies.index') }}" class="{{ request()->routeIs('admin.job-vacancies.*') ? 'active' : '' }}"><span class="sd-nav-icon">▤</span>Persetujuan Loker</a>
+                        <a href="{{ route('admin.alumni-inspiratif.index') }}" class="{{ request()->routeIs('admin.alumni-inspiratif.*') ? 'active' : '' }}"><span class="sd-nav-icon">✦</span>Kandidat Alumni Inspiratif</a>
+                        <a href="{{ route('admin.job-vacancies.index') }}" class="{{ request()->routeIs('admin.job-vacancies.*') ? 'active' : '' }}"><span class="sd-nav-icon">▤</span>Info Loker</a>
                         <a href="{{ route('admin.agenda.index') }}" class="{{ request()->routeIs('admin.agenda.*') ? 'active' : '' }}"><span class="sd-nav-icon">▦</span>Newsletter</a>
                         <a href="{{ route('admin.laporan-alumni.index') }}" class="{{ request()->routeIs('admin.laporan-alumni.*') ? 'active' : '' }}"><span class="sd-nav-icon">▥</span>Rekapitulasi</a>
                         <div class="sd-nav-label" style="margin-top:14px">Sistem</div>
@@ -33,7 +33,7 @@
 
                     @elseif($currentRole === 'pengelola_data')
                         <a href="{{ route('pengelola.alumni.index') }}"><span class="sd-nav-icon">♙</span>Data Alumni</a>
-                        <a href="{{ route('pengelola.alumni-inspiratif.index') }}"><span class="sd-nav-icon">✦</span>Rekomendasi Alumni Inspiratif</a>
+                        <a href="{{ route('pengelola.alumni-inspiratif.index') }}"><span class="sd-nav-icon">✦</span>Kandidat Alumni Inspiratif</a>
                         <a href="{{ route('pengelola.laporan-alumni.index') }}"><span class="sd-nav-icon">▥</span>Rekapitulasi</a>
                         <div class="sd-nav-label" style="margin-top:14px">Sistem</div>
                         <a href="{{ route('database-backup.index') }}"><span class="sd-nav-icon">⇧</span>Backup Database</a>

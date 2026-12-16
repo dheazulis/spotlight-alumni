@@ -88,8 +88,8 @@
                         <div class="sp-info-item"><small>Nama Lengkap</small><strong>{{ $alumni->name ?: '-' }}</strong></div>
                         <div class="sp-info-item"><small>Program Studi</small><strong>{{ $alumni->program_studi ?: '-' }}</strong></div>
                         <div class="sp-info-item"><small>Tahun Masuk</small><strong>{{ $alumni->tahun_masuk ?: '-' }}</strong></div>
-                        <div class="sp-info-item"><small>Tahun Lulus</small><strong>{{ $alumni->tahun_lulus ?: '-' }}</strong></div>
                         <div class="sp-info-item"><small>Status Setelah Lulus</small><strong>{{ $alumni->status_setelah_lulus ?: '-' }}</strong></div>
+                        <div class="sp-info-item"><small>Tahun Lulus</small><strong>{{ $alumni->tahun_lulus ?: '-' }}</strong></div>
                     </div>
                 </section>
 
@@ -126,7 +126,7 @@
         </div>
     </main>
 
-    <footer class="sp-detail-footer">© {{ date('Y') }} Spotlight Alumni FST · Fakultas Sains dan Teknologi</footer>
+    <footer class="sp-detail-footer">© Spotlight Alumni FST · Fakultas Sains dan Teknologi</footer>
     <script>
         const menuButton = document.querySelector('.sp-detail-menu');
         const navigation = document.querySelector('.sp-detail-nav');

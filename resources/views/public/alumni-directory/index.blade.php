@@ -26,9 +26,8 @@
     <main class="sp-directory-main">
         <section class="sp-directory-heading">
             <div>
-                <span class="sp-eyebrow">Jejaring Alumni FST</span>
+                <span class="sp-eyebrow">Jejak Alumni FST</span>
                 <h1>Alumni Directory</h1>
-                <p>Temukan dan kenali alumni Fakultas Sains dan Teknologi.</p>
             </div>
             <div class="sp-directory-count">
                 <strong>{{ $alumni->total() }}</strong>
@@ -92,7 +91,7 @@
     <footer class="sp-footer">
         <a class="sp-brand sp-footer-brand" href="{{ route('home') }}"><img class="sp-brand-logo" src="{{ asset('images/logo-fst.png') }}" alt="Logo Fakultas Sains dan Teknologi"><span class="sp-brand-copy"><strong>SPOTLIGHT ALUMNI</strong><small>Fakultas Sains dan Teknologi</small></span></a>
         <p>Portal informasi, jejaring, dan pengembangan alumni Fakultas Sains dan Teknologi.</p>
-        <small>© {{ date('Y') }} Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
+        <small>© Spotlight Alumni FST. Seluruh hak cipta dilindungi.</small>
     </footer>
 </body>
 </html>

@@ -468,12 +468,10 @@
 <div class="job-page">
 
     <header class="job-heading">
-        <p class="job-eyebrow">Verifikasi dan Publikasi</p>
-
-        <h1>Lowongan Kerja</h1>
+        <h1>Informasi Lowongan Kerja</h1>
 
         <p>
-            Periksa pengajuan lowongan kerja dari alumni sebelum
+            Periksa infromasi lowongan kerja dari alumni sebelum
             ditampilkan pada halaman Info Loker.
         </p>
     </header>
@@ -486,7 +484,7 @@
 
     @if ($errors->any())
         <section class="job-error-box" role="alert">
-            <strong>Pengajuan belum berhasil diproses.</strong>
+            <strong>Informasi belum berhasil diproses.</strong>
 
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
@@ -498,14 +496,14 @@
 
         <div class="job-panel-head">
             <div>
-                <h2 id="job-list-heading">Daftar Pengajuan Lowongan</h2>
+                <h2 id="job-list-heading">Daftar Informasi Loker</h2>
                 <p>
-                    Periksa informasi lowongan dan tentukan keputusan publikasinya.
+                    Periksa informasi loker dan tentukan keputusan publikasinya.
                 </p>
             </div>
 
             <span class="job-total">
-                {{ $lowongans->count() }} pengajuan
+                {{ $lowongans->count() }} Informasi
             </span>
         </div>
 
@@ -524,7 +522,7 @@
 
                 <thead>
                     <tr>
-                        <th>Lowongan</th>
+                        <th>Loker</th>
                         <th>Informasi Pekerjaan</th>
                         <th>Status</th>
                         <th>Detail</th>
@@ -675,7 +673,7 @@
                                     </form>
 
                                     <details class="job-detail">
-                                        <summary>✕ Tolak Pengajuan</summary>
+                                        <summary>✕ Tolak Informasi</summary>
 
                                         <div class="job-detail-content">
                                             <form
@@ -700,9 +698,9 @@
                                                 <button
                                                     type="submit"
                                                     class="job-button job-button-reject"
-                                                    onclick="return confirm('Tolak pengajuan lowongan ini?')"
+                                                    onclick="return confirm('Tolak Informasi lowongan ini?')"
                                                 >
-                                                    Tolak Pengajuan
+                                                    Tolak Informasi
                                                 </button>
                                             </form>
                                         </div>
@@ -729,8 +727,8 @@
 
                         <tr>
                             <td class="job-empty" colspan="5">
-                                <strong>Belum Ada Pengajuan Lowongan</strong>
-                                Pengajuan lowongan dari alumni akan muncul di halaman ini.
+                                <strong>Belum Ada Informasi Loker</strong>
+                                Informasi loker dari alumni akan muncul di halaman ini.
                             </td>
                         </tr>
 
